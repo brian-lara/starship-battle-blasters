@@ -28,6 +28,7 @@ const GameScreen: React.FC = () => {
         width: window.innerWidth,
         height: window.innerHeight,
       });
+      // Initialize player position in the center bottom of the screen
       setPlayer({
         x: window.innerWidth / 2,
         y: window.innerHeight - 100,
@@ -113,9 +114,17 @@ const GameScreen: React.FC = () => {
   }, [gameArea.height]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    // Get the dimensions of the PlayerShip (12px from the className w-12)
+    const shipSize = 12;
+    const halfShipSize = shipSize / 2;
+    
+    // Calculate new position, centering the ship on the cursor
+    const newX = Math.max(0, Math.min(e.clientX - halfShipSize, gameArea.width - shipSize));
+    const newY = Math.max(0, Math.min(e.clientY - halfShipSize, gameArea.height - shipSize));
+    
     setPlayer({
-      x: e.clientX - 24,
-      y: e.clientY - 24,
+      x: newX,
+      y: newY,
     });
   };
 
@@ -125,7 +134,7 @@ const GameScreen: React.FC = () => {
       {
         id: Date.now(),
         position: {
-          x: player.x + 24,
+          x: player.x + 6, // Half of the ship size to center the laser
           y: player.y,
         },
       },
