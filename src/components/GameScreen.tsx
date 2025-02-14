@@ -14,13 +14,40 @@ interface Enemy extends GameObject {
   isExploding?: boolean;
 }
 
+interface Star {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  opacity: number;
+}
+
 const GameScreen: React.FC = () => {
   const [player, setPlayer] = useState({ x: 0, y: 0 });
   const [enemies, setEnemies] = useState<Enemy[]>([]);
   const [lasers, setLasers] = useState<GameObject[]>([]);
   const [score, setScore] = useState(0);
   const [gameArea, setGameArea] = useState({ width: 0, height: 0 });
+  const [stars, setStars] = useState<Star[]>([]);
   const { toast } = useToast();
+
+  // Generate initial stars
+  useEffect(() => {
+    const generateStars = () => {
+      const newStars = Array.from({ length: 100 }, (_, i) => ({
+        id: i,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 2 + 1,
+        opacity: Math.random() * 0.7 + 0.3,
+      }));
+      setStars(newStars);
+    };
+
+    generateStars();
+    window.addEventListener('resize', generateStars);
+    return () => window.removeEventListener('resize', generateStars);
+  }, []);
 
   useEffect(() => {
     const updateGameArea = () => {
@@ -80,6 +107,17 @@ const GameScreen: React.FC = () => {
             },
           }))
           .filter((laser) => laser.position.y > 0)
+      );
+
+      // Slowly animate stars
+      setStars((prevStars) =>
+        prevStars.map((star) => ({
+          ...star,
+          y: star.y + 0.1,
+          ...(star.y > window.innerHeight
+            ? { y: -2, x: Math.random() * window.innerWidth }
+            : {}),
+        }))
       );
 
       // Collision detection
@@ -147,6 +185,19 @@ const GameScreen: React.FC = () => {
       onMouseMove={handleMouseMove}
       onClick={handleClick}
     >
+      {/* Stars */}
+      {stars.map((star) => (
+        <div
+          key={star.id}
+          className="absolute rounded-full bg-white transition-transform"
+          style={{
+            width: `${star.size}px`,
+            height: `${star.size}px`,
+            transform: `translate(${star.x}px, ${star.y}px)`,
+            opacity: star.opacity,
+          }}
+        />
+      ))}
       <div className="absolute top-4 left-4 text-space-accent text-2xl font-bold">
         Score: {score}
       </div>
