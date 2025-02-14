@@ -152,17 +152,9 @@ const GameScreen: React.FC = () => {
   }, [gameArea.height]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    // Get the dimensions of the PlayerShip (12px from the className w-12)
-    const shipSize = 12;
-    const halfShipSize = shipSize / 2;
-    
-    // Calculate new position, centering the ship on the cursor
-    const newX = Math.max(0, Math.min(e.clientX - halfShipSize, gameArea.width - shipSize));
-    const newY = Math.max(0, Math.min(e.clientY - halfShipSize, gameArea.height - shipSize));
-    
     setPlayer({
-      x: newX,
-      y: newY,
+      x: e.clientX,
+      y: e.clientY,
     });
   };
 
@@ -172,7 +164,7 @@ const GameScreen: React.FC = () => {
       {
         id: Date.now(),
         position: {
-          x: player.x + 6, // Half of the ship size to center the laser
+          x: player.x + 6,
           y: player.y,
         },
       },
@@ -181,7 +173,7 @@ const GameScreen: React.FC = () => {
 
   return (
     <div
-      className="relative w-full h-screen overflow-hidden bg-space cursor-none"
+      className="relative w-full h-screen overflow-hidden bg-black cursor-none"
       onMouseMove={handleMouseMove}
       onClick={handleClick}
     >
@@ -198,10 +190,10 @@ const GameScreen: React.FC = () => {
           }}
         />
       ))}
-      <div className="absolute top-4 left-4 text-space-accent text-2xl font-bold">
+      <div className="absolute top-4 left-4 text-white text-2xl font-bold">
         Score: {score}
       </div>
-      <PlayerShip position={player} />
+      <PlayerShip position={{ x: player.x, y: player.y }} />
       {enemies.map((enemy) => (
         <Enemy key={enemy.id} position={enemy.position} isExploding={enemy.isExploding} />
       ))}
