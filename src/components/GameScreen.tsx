@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback } from 'react';
 import PlayerShip from './PlayerShip';
 import Enemy from './Enemy';
@@ -152,9 +151,10 @@ const GameScreen: React.FC = () => {
   }, [gameArea.height]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    // Keep the player's y position fixed and only update x position
     setPlayer({
       x: e.clientX,
-      y: e.clientY,
+      y: window.innerHeight - 100, // Fixed vertical position
     });
   };
 
@@ -193,7 +193,7 @@ const GameScreen: React.FC = () => {
       <div className="absolute top-4 left-4 text-white text-2xl font-bold">
         Score: {score}
       </div>
-      <PlayerShip position={{ x: 100, y: 200 }} />
+      <PlayerShip position={{ x: player.x, y: player.y }} />
       {enemies.map((enemy) => (
         <Enemy key={enemy.id} position={enemy.position} isExploding={enemy.isExploding} />
       ))}
