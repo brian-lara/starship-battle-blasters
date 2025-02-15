@@ -155,7 +155,7 @@ const GameScreen: React.FC = () => {
     // Keep the player's y position fixed and only update x position
     setPlayer({
       x: e.clientX,
-      y: window.innerHeight - 100, // Fixed vertical position
+      y: e.clientY, // Fixed vertical position
     });
   };
 

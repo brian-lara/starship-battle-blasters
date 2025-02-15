@@ -10,7 +10,8 @@ const PlayerShip: React.FC<PlayerShipProps> = ({ position }) => {
     <div
       className="absolute w-12 h-12 transition-transform duration-100 animate-float"
       style={{
-        transform: `translate(${position.x}px, ${position.y}px)`,
+        left: `${position.x}px`,
+        top: `${position.y}px`,
       }}
     >
       <div className="relative w-full h-full">
