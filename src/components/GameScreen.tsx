@@ -193,7 +193,7 @@ const GameScreen: React.FC = () => {
       <div className="absolute top-4 left-4 text-white text-2xl font-bold">
         Score: {score}
       </div>
-      <PlayerShip position={{ x: player.x, y: player.y }} />
+      <PlayerShip position={{ x: 100, y: 200 }} />
       {enemies.map((enemy) => (
         <Enemy key={enemy.id} position={enemy.position} isExploding={enemy.isExploding} />
       ))}
