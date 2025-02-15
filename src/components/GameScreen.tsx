@@ -83,6 +83,23 @@ const GameScreen: React.FC = () => {
   }, [spawnEnemy]);
 
   useEffect(() => {
+    const autoFireInterval = setInterval(() => {
+      setLasers((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          position: {
+            x: player.x + 6,
+            y: player.y,
+          },
+        },
+      ]);
+    }, 200); // Fire every 200ms
+
+    return () => clearInterval(autoFireInterval);
+  }, [player.x, player.y]);
+
+  useEffect(() => {
     const gameLoop = setInterval(() => {
       setEnemies((prevEnemies) =>
         prevEnemies
@@ -151,11 +168,9 @@ const GameScreen: React.FC = () => {
   }, [gameArea.height]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    console.log("Mouse Move:", e.clientX);
-    // Keep the player's y position fixed and only update x position
     setPlayer({
       x: e.clientX,
-      y: e.clientY, // Fixed vertical position
+      y: window.innerHeight - 100, // Fixed vertical position
     });
   };
 
