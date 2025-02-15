@@ -151,6 +151,7 @@ const GameScreen: React.FC = () => {
   }, [gameArea.height]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    console.log("Mouse Move:", e.clientX);
     // Keep the player's y position fixed and only update x position
     setPlayer({
       x: e.clientX,
@@ -174,7 +175,7 @@ const GameScreen: React.FC = () => {
   return (
     <div
       className="relative w-full h-screen overflow-hidden bg-black cursor-none"
-      //onMouseMove={handleMouseMove}
+      onMouseMove={handleMouseMove}
       onClick={handleClick}
     >
       {/* Stars */}
